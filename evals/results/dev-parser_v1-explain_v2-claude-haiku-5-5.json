@@ -1,0 +1,325 @@
+{
+ "summary": {
+  "run": "dev-parser_v1-explain_v2-claude-haiku-5-5",
+  "n": 30,
+  "accuracy": 1.0,
+  "latency_p50_s": 4.86,
+  "latency_p95_s": 6.91,
+  "cost_per_question_usd": 0.00055,
+  "by_family": {
+   "capacity_cut": "4/4",
+   "compound": "3/3",
+   "demand_promo": "4/4",
+   "demand_region": "4/4",
+   "freight_cost": "2/2",
+   "lane_closure": "2/2",
+   "out_of_scope": "4/4",
+   "outage": "5/5",
+   "production_cost": "2/2"
+  },
+  "explanations": 26,
+  "explanations_with_unsupported_numbers": 0
+ },
+ "rows": [
+  {
+   "qid": "q-001",
+   "family": "production_cost",
+   "correct": true,
+   "reason": "",
+   "explanation": "The 25% price increase at FAC-BRAVO raises total cost by $19,942.32, from $599,332.56 to $619,274.88. Unmet demand stays at 0 units, so service level holds at 100% and there are no remaining shortages. The re-solved plan moves 22,775 units of SKU-BREW production from FAC-BRAVO to FAC-DELTA, which adds $18,474.80 in production cost and $1,477.20 in transport. The shifted shipments go to DC-NJ (10,152 units), DC-CA (8,057 units), and DC-TX (4,566 units). Because the model re-solves with the higher Bravo price included, this rerouted plan is the lowest-cost option under the new terms, so moving volume is the sensible response, but it costs about $19,942.32 more than the baseline.",
+   "unsupported_numbers": [],
+   "latency_ms": 7561.0298329847865,
+   "cost_usd": 0.0008227
+  },
+  {
+   "qid": "q-003",
+   "family": "freight_cost",
+   "correct": true,
+   "reason": "",
+   "explanation": "The 10% carrier increase on FAC-DELTA's outbound freight changes nothing in the re-solve. Total cost stays at $599,332.56, unmet demand stays at 0 units, and service level stays at 100%. Transport cost remains at $83,744.6, and no production or shipment flows move between factories. Because transport cost didn't change at all, either FAC-DELTA carries no outbound flow in the baseline or the freight scaling didn't register, so please confirm that before relying on this result.",
+   "unsupported_numbers": [],
+   "latency_ms": 4827.83833402209,
+   "cost_usd": 0.0005415
+  },
+  {
+   "qid": "q-005",
+   "family": "out_of_scope",
+   "correct": true,
+   "reason": "",
+   "explanation": null,
+   "unsupported_numbers": [],
+   "latency_ms": 2773.9282500115223,
+   "cost_usd": 0.0002088
+  },
+  {
+   "qid": "q-007",
+   "family": "demand_region",
+   "correct": true,
+   "reason": "",
+   "explanation": "Total cost rises by $15,553.43, from $599,332.56 to $614,885.99, and unmet demand stays at 0 units, so service level holds at 100%. Production cost accounts for most of the increase (+$12,988.98), with transport (+$2,079.12) and holding (+$485.34) making up the rest, and there is no stockout penalty. Production shifts mainly to FAC-BRAVO (+1,843.3 units) and FAC-ALPHA (+937.0 units), with FAC-DELTA adding 450.1 units and FAC-CEDAR unchanged. The largest new flows go to DC-NJ: FAC-BRAVO supplies 1,176.9 units of SKU-DRINK and 666.5 units of SKU-BREW, and FAC-ALPHA supplies 697.5 units of SKU-BAR and 689.5 units of SKU-GRAN. To free up supply for this, FAC-ALPHA reduces SKU-GRAN shipments to DC-CA by 450.1 units, which FAC-DELTA covers instead. No shortages remain after the surge.",
+   "unsupported_numbers": [],
+   "latency_ms": 4863.010333967395,
+   "cost_usd": 0.000529
+  },
+  {
+   "qid": "q-009",
+   "family": "capacity_cut",
+   "correct": true,
+   "reason": "",
+   "explanation": "Total cost rises by $18019.27, from $599332.56 to $617351.83. Unmet demand stays at 0.0 units, so service level holds at 1.0 (100%). Production at FAC-BRAVO falls by 23872 units, and FAC-DELTA (+15179) and FAC-CEDAR (+8693) pick up the volume. The largest shipment shifts are 10152 units of SKU-BREW to DC-NJ and 4405 units of SKU-BREW to DC-CA, both now sourced from FAC-DELTA, plus 8683 units of SKU-DRINK to DC-TX, now sourced from FAC-CEDAR. No shortages remain. The cost increase comes mainly from production (+$13667.85) and transport (+$4217.50).",
+   "unsupported_numbers": [],
+   "latency_ms": 4877.177792019211,
+   "cost_usd": 0.0006185
+  },
+  {
+   "qid": "q-011",
+   "family": "outage",
+   "correct": true,
+   "reason": "",
+   "explanation": "A full shutdown of Alpha for weeks 5-8 raises total cost by $9725.52, from $599332.56 to $609058.08. Unmet units stay at 0.0 and service level stays at 100%, so no demand goes unserved. Production shifts away from Alpha (down 19575 units) and mainly to FAC-DELTA (up 14485) and FAC-CEDAR (up 5090), with FAC-BRAVO unchanged. The largest reroutes are FAC-DELTA serving DC-CA with 7683 units of SKU-GRAN and DC-TX with 6802 units of SKU-GRAN, and FAC-CEDAR serving DC-TX with 5090 units of SKU-BAR. The cost increase comes mostly from production (up $10511.75) and holding (up $4197.92, from $22.56 to $4220.48), partly offset by lower transport (down $4984.15).",
+   "unsupported_numbers": [],
+   "latency_ms": 5318.5248739901,
+   "cost_usd": 0.0006654
+  },
+  {
+   "qid": "q-013",
+   "family": "lane_closure",
+   "correct": true,
+   "reason": "",
+   "explanation": "The lane closure changes nothing in the plan. Total cost stays at $599,332.56, with no change in unmet demand (0.0 units) and service level still at 100%. Production is unchanged at every factory, including FAC-DELTA, and no shipment flows shifted. Because no shortages appear after the closure, there are no remaining gaps to address. The solver's output doesn't say why, but the baseline plan likely doesn't ship from FAC-DELTA to DC-CA in weeks 3 to 8.",
+   "unsupported_numbers": [],
+   "latency_ms": 4466.981499979738,
+   "cost_usd": 0.0005124000000000001
+  },
+  {
+   "qid": "q-015",
+   "family": "capacity_cut",
+   "correct": true,
+   "reason": "",
+   "explanation": "The Newark outage raises total cost by $1171.62, from $599332.56 to $600504.18. Service holds at 100%, with 0.0 unmet units before and after. FAC-ALPHA's production falls by 3821 units, and FAC-DELTA picks up 2789 units and FAC-CEDAR 1032. The largest shipment shifts are SKU-GRAN from FAC-DELTA to DC-CA (1519 units) and to DC-TX (1270 units), plus SKU-BAR from FAC-CEDAR to DC-TX (1032 units). Production cost rises by $2049.95, partly offset by $964.25 lower transport, and holding cost rises by $85.92. No shortages remain.",
+   "unsupported_numbers": [],
+   "latency_ms": 4661.033707961906,
+   "cost_usd": 0.0006518
+  },
+  {
+   "qid": "q-017",
+   "family": "compound",
+   "correct": true,
+   "reason": "",
+   "explanation": "Combined, the two shocks raise total cost by $11,713.14, from $599,332.56 to $611,045.70. Unmet demand stays at 0 units and service level stays at 100%, so no shortages appear. Production cost rises $10,022.50 and transport rises $1,605.84, with holding up $84.80.\n\nFAC-BRAVO picks up the slack, adding 1,867.6 units of production. Its extra output goes to DC-CA for SKU-DRINK, displacing the same 1,867.6 units that FAC-CEDAR had been shipping there. That frees FAC-CEDAR to send 1,617.6 units of SKU-BAR to DC-CA, and FAC-CEDAR's total production drops by only 250 units.",
+   "unsupported_numbers": [],
+   "latency_ms": 4906.467623950448,
+   "cost_usd": 0.0006903
+  },
+  {
+   "qid": "q-019",
+   "family": "outage",
+   "correct": true,
+   "reason": "",
+   "explanation": "The Chicago co-man shutdown has no effect on the plan. Total cost stays at $599,332.56, and unmet demand remains 0.0 units, so service level holds at 1.0 (100%). Production at FAC-DELTA is unchanged, and no shipment flows were re-routed. The comparison doesn't show why. Either the baseline plan already sends no production through Delta from week 3 on, or the other factories absorb its share without any change in cost or service. It would be worth confirming which before treating Chicago as a non-risk.",
+   "unsupported_numbers": [],
+   "latency_ms": 4142.127166036516,
+   "cost_usd": 0.0005361999999999999
+  },
+  {
+   "qid": "q-021",
+   "family": "demand_promo",
+   "correct": true,
+   "reason": "",
+   "explanation": "The promotion adds **$2,843.56** to total cost, rising from $599,332.56 to $602,176.12. Unmet demand stays at 0 units and service level stays at 100%, so no shortages appear. The extra demand is covered by increasing SKU-GRAN production at FAC-ALPHA by 565.6 units and at FAC-DELTA by 140.8 units, both shipped to DC-CA. Production cost rises by $1,772.80, transport by $1,045.64, and holding by $25.12. The model maps \"West Coast DC\" to DC-CA (described as the Ontario DC, US-West), so please confirm that is the intended site before relying on these results.",
+   "unsupported_numbers": [],
+   "latency_ms": 5467.331333027687,
+   "cost_usd": 0.0005838
+  },
+  {
+   "qid": "q-023",
+   "family": "out_of_scope",
+   "correct": true,
+   "reason": "",
+   "explanation": null,
+   "unsupported_numbers": [],
+   "latency_ms": 1931.310834013857,
+   "cost_usd": 0.0002213
+  },
+  {
+   "qid": "q-025",
+   "family": "capacity_cut",
+   "correct": true,
+   "reason": "",
+   "explanation": "The 50% capacity loss at FAC-ALPHA for weeks 1-2 raises total cost by $350.44, from $599,332.56 to $599,683.00. Unmet demand stays at 0.0 units and service level stays at 100%, so no shortages remain. FAC-ALPHA's production drops by 1,021 units, and FAC-DELTA picks up the same 1,021 units. On the flow side, the FAC-ALPHA to DC-CA SKU-GRAN shipments of 1,021 units move to FAC-DELTA to DC-CA SKU-GRAN. The cost increase comes from production (+$561.55) and holding (+$146.24), partly offset by lower transport (-$357.35).",
+   "unsupported_numbers": [],
+   "latency_ms": 3850.7764160167426,
+   "cost_usd": 0.0006078
+  },
+  {
+   "qid": "q-027",
+   "family": "compound",
+   "correct": true,
+   "reason": "",
+   "explanation": "Total cost rises by $6723.38, from $599332.56 to $606055.94. Unmet demand stays at 0.0 units and service level holds at 100%, so the combined scenario creates no shortages. The increase comes mainly from production (up $5531.04) and transport (up $1142.28), with holding adding $50.06. FAC-BRAVO picks up 1202.4 extra units, all shipped to DC-NJ for SKU-BREW, while FAC-DELTA's production shows no change in the solver output. No remaining shortages are reported.",
+   "unsupported_numbers": [],
+   "latency_ms": 5176.980124961119,
+   "cost_usd": 0.0006254
+  },
+  {
+   "qid": "q-029",
+   "family": "outage",
+   "correct": true,
+   "reason": "",
+   "explanation": "Shutting down FAC-DELTA for weeks 5-8 changes nothing in this plan. Total cost stays at $599,332.56 with a $0.00 delta, and unmet demand remains 0.0 units, so service level holds at 100%. No factory's production changes and no shipment flows shift, which suggests FAC-DELTA was not carrying production in those weeks of the baseline. Because the plan is unchanged, there are no remaining shortages to report. If you expected a real impact, check whether FAC-DELTA was actually scheduled in weeks 5-8 before the shutdown was applied.",
+   "unsupported_numbers": [],
+   "latency_ms": 5187.002582009882,
+   "cost_usd": 0.0005252000000000001
+  },
+  {
+   "qid": "q-031",
+   "family": "demand_region",
+   "correct": true,
+   "reason": "",
+   "explanation": "A 15% demand increase at DC-NJ in weeks 6 and 7 raises total cost by $9806.7, from $599332.56 to $609139.26. Service stays at 100%, with 0 unmet units before and after. Production cost rises by $8255.08, transport by $1382.1, and holding by $169.52.\n\nFAC-BRAVO picks up the most extra output (+1177.3 units), followed by FAC-ALPHA (+753.2) and FAC-DELTA (+150.1). The largest new flows into DC-NJ are BRAVO to SKU-DRINK (770.7 units) and ALPHA to SKU-GRAN (452.5). FAC-DELTA also replaces 150.1 units of SKU-GRAN that FAC-ALPHA had been sending to DC-CA.\n\nNo shortages remain, and the stockout penalty stays at $0.0.",
+   "unsupported_numbers": [],
+   "latency_ms": 4743.865667027421,
+   "cost_usd": 0.0006346
+  },
+  {
+   "qid": "q-033",
+   "family": "out_of_scope",
+   "correct": true,
+   "reason": "",
+   "explanation": null,
+   "unsupported_numbers": [],
+   "latency_ms": 1532.492041005753,
+   "cost_usd": 0.00023320000000000003
+  },
+  {
+   "qid": "q-035",
+   "family": "demand_promo",
+   "correct": true,
+   "reason": "",
+   "explanation": "The 80% demand increase for electrolyte drinks at the Ontario DC in weeks 2-4 raises total cost by $14,986.14, from $599,332.56 to $614,318.70. Unmet demand stays at 0 units and service level holds at 100%, so the surge is fully covered. Production cost rises by $13,816.60 and transport cost by $1,167.60, with holding cost up only $1.94 and no stockout penalty.\n\nThe additional volume is served entirely by re-routing, with FAC-CEDAR picking up 3,892 more units of SKU-DRINK shipped to DC-CA. FAC-ALPHA, FAC-BRAVO, and FAC-DELTA see no production change. No shortages remain after the scenario.",
+   "unsupported_numbers": [],
+   "latency_ms": 2915.4626249801368,
+   "cost_usd": 0.0004531
+  },
+  {
+   "qid": "q-037",
+   "family": "production_cost",
+   "correct": true,
+   "reason": "",
+   "explanation": "Total cost rises by $5,195.84 under the 15% Cedar price increase, from $599,332.56 to $604,528.40. Unmet demand stays at 0 units and service level holds at 100%, so the increase doesn't create any shortages. The solver shifts 6,886 units of SKU-DRINK production from FAC-CEDAR to FAC-BRAVO, all flowing to DC-CA. Production cost rises by $422.80, transport by $4,131.60, and holding by $641.44. No shortages remain after the re-solve.",
+   "unsupported_numbers": [],
+   "latency_ms": 5595.168583909981,
+   "cost_usd": 0.0007654999999999999
+  },
+  {
+   "qid": "q-039",
+   "family": "demand_region",
+   "correct": true,
+   "reason": "",
+   "explanation": "Total cost rises by $15,553.43, from $599,332.56 to $614,885.99, and unmet demand stays at 0 units, so service level holds at 100%. Production cost accounts for most of the increase (+$12,988.98), with transport (+$2,079.12) and holding (+$485.34) making up the rest, and there is no stockout penalty. Production shifts mainly to FAC-BRAVO (+1,843.3 units) and FAC-ALPHA (+937.0 units), with FAC-DELTA adding 450.1 units and FAC-CEDAR unchanged. The largest new flows go to DC-NJ: FAC-BRAVO supplies 1,176.9 units of SKU-DRINK and 666.5 units of SKU-BREW, and FAC-ALPHA supplies 697.5 units of SKU-BAR and 689.5 units of SKU-GRAN. To free up supply for this, FAC-ALPHA reduces SKU-GRAN shipments to DC-CA by 450.1 units, which FAC-DELTA covers instead. No shortages remain after the surge.",
+   "unsupported_numbers": [],
+   "latency_ms": 4863.010333967395,
+   "cost_usd": 0.000529
+  },
+  {
+   "qid": "q-041",
+   "family": "out_of_scope",
+   "correct": true,
+   "reason": "",
+   "explanation": null,
+   "unsupported_numbers": [],
+   "latency_ms": 1212.3790840269066,
+   "cost_usd": 0.0002004
+  },
+  {
+   "qid": "q-043",
+   "family": "outage",
+   "correct": true,
+   "reason": "",
+   "explanation": "Shutting down Cedar Nutrition for weeks 2-4 raises total cost by $2774.58, from $599332.56 to $602107.14. Unmet demand stays at 0.0 units and service level stays at 100%, so no demand goes unserved. Cedar's production falls by 5552 units, and FAC-BRAVO picks up 5327 units of SKU-DRINK for DC-CA, while FAC-ALPHA covers 225 units of SKU-BAR for DC-CA. The extra cost comes mainly from transport, up $3477.45, and holding, up $1274.08, partly offset by production savings of $1976.95.",
+   "unsupported_numbers": [],
+   "latency_ms": 4038.5525000165217,
+   "cost_usd": 0.0005837000000000001
+  },
+  {
+   "qid": "q-045",
+   "family": "demand_region",
+   "correct": true,
+   "reason": "",
+   "explanation": "A 25% demand increase at the West Coast DC (DC-CA) for weeks 1-2 raises total cost by $12428.1, from $599332.56 to $611760.66. Service stays at 100% with 0.0 unmet units, and no shortages remain after the change. Production of $10727.7 more and transport of $1700.4 more account for the increase, while holding and stockout costs are unchanged.\n\nFAC-CEDAR picks up most of the extra output, with +1420 units. FAC-ALPHA adds 522 units and FAC-BRAVO adds 517, while FAC-DELTA is unchanged. The largest new shipments to DC-CA are FAC-CEDAR's SKU-DRINK (746 units) and SKU-BAR (674 units), plus FAC-ALPHA's SKU-GRAN (522 units) and FAC-BRAVO's SKU-BREW (517 units).",
+   "unsupported_numbers": [],
+   "latency_ms": 7057.281207991764,
+   "cost_usd": 0.0006514
+  },
+  {
+   "qid": "q-047",
+   "family": "outage",
+   "correct": true,
+   "reason": "",
+   "explanation": "Shutting down FAC-ALPHA in weeks 2-4 is manageable: total cost rises by $7102.25, from $599332.56 to $606434.81, and unmet demand stays at 0 units with service level unchanged at 1.0. The network absorbs the loss by cutting FAC-ALPHA production by 14311 units and adding 9978 at FAC-DELTA and 4333 at FAC-CEDAR. The main reroutes are SKU-BAR to DC-TX moving from FAC-ALPHA to FAC-CEDAR (4333 units), and SKU-GRAN to DC-CA (3797 units) and DC-TX (3478 units) moving from FAC-ALPHA to FAC-DELTA. The extra cost comes mainly from production (+$7654.4) and holding (+$1090.8), partly offset by lower transport (-$1642.95), and there are no remaining shortages.",
+   "unsupported_numbers": [],
+   "latency_ms": 5527.464540966321,
+   "cost_usd": 0.0006605000000000001
+  },
+  {
+   "qid": "q-049",
+   "family": "freight_cost",
+   "correct": true,
+   "reason": "",
+   "explanation": "The 10% carrier increase raises total cost by $3,718.24, from $599,332.56 to $603,050.80. Transport cost accounts for almost all of it, rising by $3,710.73, while production cost rises by $8.80 and holding cost falls by $1.28. Service is unchanged at 1.0 with 0.0 unmet units. The only routing change is that 16 units for SKU-GRAN going to DC-CA move from FAC-ALPHA to FAC-DELTA, so FAC-ALPHA's production drops by 16 and FAC-DELTA's rises by 16. No shortages remain after the change.",
+   "unsupported_numbers": [],
+   "latency_ms": 5319.566624064464,
+   "cost_usd": 0.0005877
+  },
+  {
+   "qid": "q-051",
+   "family": "lane_closure",
+   "correct": true,
+   "reason": "",
+   "explanation": "The carrier strike raises total cost by $3540.83, from $599332.56 to $602873.39. Unmet demand stays at 0.0 units and service level stays at 100%, so no customer orders are lost. FAC-ALPHA's output falls by 3534 units, while FAC-DELTA picks up 3349 units and FAC-CEDAR picks up 185. The main shift is 2703 units of SKU-GRAN now shipped from FAC-DELTA to DC-NJ instead of FAC-ALPHA, plus 478 units of SKU-GRAN rerouted from FAC-DELTA to DC-CA and 185 units of SKU-BAR sent from FAC-CEDAR to DC-TX. The extra cost comes from production (+$1934.45), transport (+$719.10), and holding (+$887.28), and no shortages remain.",
+   "unsupported_numbers": [],
+   "latency_ms": 4981.920707970858,
+   "cost_usd": 0.0006495
+  },
+  {
+   "qid": "q-053",
+   "family": "capacity_cut",
+   "correct": true,
+   "reason": "",
+   "explanation": "Losing half of FAC-ALPHA's capacity across the whole horizon raises total cost by $5599.9, from $599332.56 to $604932.46. Unmet demand stays at 0 units and service level holds at 100%, so no demand goes short. FAC-ALPHA's production drops by 19575.0, and FAC-DELTA picks up 15936.0 and FAC-CEDAR 3639.0. The largest shipment shifts are SKU-GRAN to DC-CA (8161 units) and SKU-GRAN to DC-TX (7775 units) moving from FAC-ALPHA to FAC-DELTA, plus SKU-BAR to DC-TX (3639 units) moving from FAC-ALPHA to FAC-CEDAR. Production cost rises by $10584.3 and holding cost by $386.4, partly offset by a $5370.8 drop in transport cost.",
+   "unsupported_numbers": [],
+   "latency_ms": 6729.624499974307,
+   "cost_usd": 0.0007088
+  },
+  {
+   "qid": "q-055",
+   "family": "demand_promo",
+   "correct": true,
+   "reason": "",
+   "explanation": "The 20% promotion uplift on Protein Bar 12ct at Ontario DC in weeks 2-4 raises total cost by $5,686.98, from $599,332.56 to $605,019.54. Service level stays at 100% with 0.0 unmet units, so the extra demand is fully covered. The added spend is mostly production, up $5,439.72, plus $247.26 in transport. Holding and stockout penalty costs do not change.\n\nAll of the extra output comes from FAC-CEDAR, which produces 824.2 more units and ships them to DC-CA as SKU-BAR, while the other three factories are unchanged. No shortages remain after the change.",
+   "unsupported_numbers": [],
+   "latency_ms": 3621.85450096149,
+   "cost_usd": 0.0004493
+  },
+  {
+   "qid": "q-057",
+   "family": "demand_promo",
+   "correct": true,
+   "reason": "",
+   "explanation": "The 35% demand surge for SKU-DRINK at DC-NJ over weeks 1-2 raises total cost by $6,966.72, from $599,332.56 to $606,299.28. Unmet demand stays at 0 units and service level holds at 100%, so the promotion is fully covered. Production rises by $5,362.56 and transport by $1,592.01, with holding cost up $12.15 and no stockout penalty. All of the extra output comes from FAC-BRAVO, which adds 1,675.8 units shipped to DC-NJ for SKU-DRINK, while the other factories are unchanged. No shortages remain after the scenario.",
+   "unsupported_numbers": [],
+   "latency_ms": 3100.150541984476,
+   "cost_usd": 0.0004336
+  },
+  {
+   "qid": "q-059",
+   "family": "compound",
+   "correct": true,
+   "reason": "",
+   "explanation": "The combined scenario raises total cost by $12,798.78, from $599,332.56 to $612,131.34. Unmet demand stays at 0 units and service level holds at 100%, so no shortages appear. Production at FAC-BRAVO drops by 3,000 units while FAC-DELTA picks up 4,768.2 units. Bravo's SKU-BREW shipments to DC-NJ (4,768.2 units) move to FAC-DELTA, and Bravo sends 1,768.2 units of SKU-BREW to DC-TX. Most of the added cost is production ($11,471.46 more), and holding cost rises by $1,988.91, partly offset by $661.59 lower transport.",
+   "unsupported_numbers": [],
+   "latency_ms": 5348.370123945642,
+   "cost_usd": 0.0006904
+  }
+ ]
+}

@@ -50,6 +50,7 @@ def main():
     ap.add_argument("--set", default="dev")
     ap.add_argument("--model", default="claude-haiku-5-5")
     ap.add_argument("--parser", default="parser_v1")
+    ap.add_argument("--explain", default="explain_v2")
     ap.add_argument("--mode", default="replay")
     ap.add_argument("--llm-only", action="store_true")
     ap.add_argument("--workers", type=int, default=6)
@@ -57,7 +58,7 @@ def main():
     qs = [json.loads(l) for l in (ROOT / "data" / f"{a.set}.jsonl").read_text().splitlines() if l]
     net = build_network()
     base = solve(net)
-    name = f"{a.set}-{'llmonly' if a.llm_only else a.parser}-{a.model}"
+    name = f"{a.set}-{'llmonly' if a.llm_only else a.parser + '-' + a.explain}-{a.model}"
 
     if a.llm_only:
         def one(q):
@@ -72,7 +73,7 @@ def main():
     else:
         def one(q):
             gw = Gateway(a.mode)
-            ans = answer(q["question"], net, gw, a.model, a.parser)
+            ans = answer(q["question"], net, gw, a.model, a.parser, a.explain)
             g = grade(net, q, ans.parse)
             bad = unsupported_numbers(ans.explanation or "", ans.diff or {}, q["question"]) if ans.explanation else []
             return {"qid": q["qid"], "family": q["family"], "correct": g["correct"], "reason": g["reason"] or ans.error or "",

@@ -172,7 +172,7 @@ class Answer:
     cost_usd: float
 
 
-def answer(question: str, net: Network, gw: Gateway, model: str = "claude-haiku-5-5", parser_version: str = "parser_v1",
+def answer(question: str, net: Network, gw: Gateway, model: str = "claude-haiku-5-5", parser_version: str = "parser_v1", explain_version: str = "explain_v2",
            explain: bool = True) -> Answer:
     n0 = len(gw.calls)
     sys_p = load_prompt(parser_version).format(master_data=master_data(net))
@@ -191,7 +191,7 @@ def answer(question: str, net: Network, gw: Gateway, model: str = "claude-haiku-
     d = diff(solve(net), solve(scen))
     expl = None
     if explain:
-        expl, _ = gw.create(model=model, max_tokens=1500, system=load_prompt("explain_v1"),
+        expl, _ = gw.create(model=model, max_tokens=1500, system=load_prompt(explain_version),
                             messages=[{"role": "user", "content": f"Question: {question}\n\nScenario applied: {parsed.model_dump_json()}\n\nSolver comparison (JSON):\n{json.dumps(d)}"}],
                             output_config={"effort": "low"})
     return _done(question, parsed, None, d, expl, gw, n0)

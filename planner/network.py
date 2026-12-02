@@ -145,14 +145,16 @@ def solve(net: Network) -> Solution:
 def diff(base: Solution, new: Solution, top: int = 6) -> dict:
     """Deterministic comparison that the LLM explains (it never computes these numbers)."""
     keys = set(base.flows) | set(new.flows)
-    changes = sorted(((k, new.flows.get(k, 0) - base.flows.get(k, 0)) for k in keys), key=lambda kv: -abs(kv[1]))
+    changes = sorted(((k, new.flows.get(k, 0) - base.flows.get(k, 0)) for k in keys), key=lambda kv: (-round(abs(kv[1]), 3), kv[0]))  # deterministic ties
     prod_keys = set(base.production) | set(new.production)
     return {
         "baseline": base.kpis(), "scenario": new.kpis(),
         "delta": {"total_cost": round(new.total_cost - base.total_cost, 2), "unmet_units": round(new.unmet_units - base.unmet_units, 1),
-                  "service_level_pts": round((new.service_level - base.service_level) * 100, 2)},
+                  "service_level_pts": round((new.service_level - base.service_level) * 100, 2),
+                  "production_cost": round(new.production_cost - base.production_cost, 2), "transport_cost": round(new.transport_cost - base.transport_cost, 2),
+                  "holding_cost": round(new.holding_cost - base.holding_cost, 2), "stockout_penalty": round(new.penalty_cost - base.penalty_cost, 2)},
         "production_change_by_factory": {f: round(sum(new.production.get((f, k), 0) - base.production.get((f, k), 0) for (ff, k) in prod_keys if ff == f), 1)
                                          for f in sorted({f for f, _ in prod_keys})},
         "top_flow_changes": [{"factory": f, "dc": d, "sku": k, "units": round(u, 1)} for (f, d, k), u in changes[:top] if abs(u) > 0.5],
-        "unmet_after": [{"dc": d, "sku": k, "units": round(u, 1)} for (d, k), u in sorted(new.unmet_by.items(), key=lambda kv: -kv[1])][:6],
+        "unmet_after": [{"dc": d, "sku": k, "units": round(u, 1)} for (d, k), u in sorted(new.unmet_by.items(), key=lambda kv: (-round(kv[1], 3), kv[0]))][:6],
     }
