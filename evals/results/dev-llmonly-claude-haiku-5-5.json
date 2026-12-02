@@ -1,0 +1,412 @@
+{
+ "summary": {
+  "run": "dev-llmonly-claude-haiku-5-5",
+  "n": 26,
+  "accuracy": 0.269,
+  "latency_p50_s": 11.12,
+  "latency_p95_s": 31.15,
+  "cost_per_question_usd": 0.00169,
+  "by_family": {
+   "capacity_cut": "1/4",
+   "compound": "0/3",
+   "demand_promo": "4/4",
+   "demand_region": "2/4",
+   "freight_cost": "0/2",
+   "lane_closure": "0/2",
+   "outage": "0/5",
+   "production_cost": "0/2"
+  }
+ },
+ "rows": [
+  {
+   "qid": "q-001",
+   "family": "production_cost",
+   "correct": false,
+   "est": {
+    "total_cost_delta": 11000,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    19942.32,
+    0.0
+   ],
+   "latency_ms": 14078.379666025285,
+   "cost_usd": 0.0016582
+  },
+  {
+   "qid": "q-003",
+   "family": "freight_cost",
+   "correct": false,
+   "est": {
+    "total_cost_delta": 800,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    0.0,
+    0.0
+   ],
+   "latency_ms": 11049.960667034611,
+   "cost_usd": 0.0013729
+  },
+  {
+   "qid": "q-007",
+   "family": "demand_region",
+   "correct": false,
+   "est": {
+    "total_cost_delta": 17500,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    15553.43,
+    0.0
+   ],
+   "latency_ms": 9380.017457995564,
+   "cost_usd": 0.0011335
+  },
+  {
+   "qid": "q-009",
+   "family": "capacity_cut",
+   "correct": true,
+   "est": {
+    "total_cost_delta": 19600,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    18019.27,
+    0.0
+   ],
+   "latency_ms": 33446.819917007815,
+   "cost_usd": 0.0040333
+  },
+  {
+   "qid": "q-011",
+   "family": "outage",
+   "correct": false,
+   "est": {
+    "total_cost_delta": 85000,
+    "unmet_units_delta": 2800
+   },
+   "truth": [
+    9725.52,
+    0.0
+   ],
+   "latency_ms": 17631.05841696961,
+   "cost_usd": 0.0020526999999999998
+  },
+  {
+   "qid": "q-013",
+   "family": "lane_closure",
+   "correct": false,
+   "est": {
+    "total_cost_delta": 9000,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    0.0,
+    0.0
+   ],
+   "latency_ms": 8304.83841698151,
+   "cost_usd": 0.0011198
+  },
+  {
+   "qid": "q-015",
+   "family": "capacity_cut",
+   "correct": false,
+   "est": {
+    "total_cost_delta": 6000,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    1171.62,
+    0.0
+   ],
+   "latency_ms": 12699.83304204652,
+   "cost_usd": 0.001592
+  },
+  {
+   "qid": "q-017",
+   "family": "compound",
+   "correct": false,
+   "est": {
+    "total_cost_delta": 14700,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    11713.14,
+    0.0
+   ],
+   "latency_ms": 36121.973250003066,
+   "cost_usd": 0.0042356
+  },
+  {
+   "qid": "q-019",
+   "family": "outage",
+   "correct": false,
+   "est": {
+    "total_cost_delta": 15000,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    0.0,
+    0.0
+   ],
+   "latency_ms": 8928.023540996946,
+   "cost_usd": 0.0011139000000000001
+  },
+  {
+   "qid": "q-021",
+   "family": "demand_promo",
+   "correct": true,
+   "est": {
+    "total_cost_delta": 3100,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    2843.56,
+    0.0
+   ],
+   "latency_ms": 8563.13870899612,
+   "cost_usd": 0.0010812999999999999
+  },
+  {
+   "qid": "q-025",
+   "family": "capacity_cut",
+   "correct": false,
+   "est": {
+    "total_cost_delta": 9000,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    350.44,
+    0.0
+   ],
+   "latency_ms": 11195.232541998848,
+   "cost_usd": 0.0013916
+  },
+  {
+   "qid": "q-027",
+   "family": "compound",
+   "correct": false,
+   "est": {
+    "total_cost_delta": 9000,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    6723.38,
+    0.0
+   ],
+   "latency_ms": 9339.902749983594,
+   "cost_usd": 0.0012215
+  },
+  {
+   "qid": "q-029",
+   "family": "outage",
+   "correct": false,
+   "est": {
+    "total_cost_delta": 12000,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    0.0,
+    0.0
+   ],
+   "latency_ms": 12642.62499997858,
+   "cost_usd": 0.0015675
+  },
+  {
+   "qid": "q-031",
+   "family": "demand_region",
+   "correct": true,
+   "est": {
+    "total_cost_delta": 9900,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    9806.7,
+    0.0
+   ],
+   "latency_ms": 7384.577292017639,
+   "cost_usd": 0.0010129
+  },
+  {
+   "qid": "q-035",
+   "family": "demand_promo",
+   "correct": true,
+   "est": {
+    "total_cost_delta": 16000,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    14986.14,
+    0.0
+   ],
+   "latency_ms": 8174.8679160373285,
+   "cost_usd": 0.0010945
+  },
+  {
+   "qid": "q-037",
+   "family": "production_cost",
+   "correct": false,
+   "est": {
+    "total_cost_delta": 3300,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    5195.84,
+    0.0
+   ],
+   "latency_ms": 16555.570124997757,
+   "cost_usd": 0.0020114
+  },
+  {
+   "qid": "q-039",
+   "family": "demand_region",
+   "correct": false,
+   "est": {
+    "total_cost_delta": 17500,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    15553.43,
+    0.0
+   ],
+   "latency_ms": 9380.017457995564,
+   "cost_usd": 0.0011335
+  },
+  {
+   "qid": "q-043",
+   "family": "outage",
+   "correct": false,
+   "est": {
+    "total_cost_delta": 12000,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    2774.58,
+    0.0
+   ],
+   "latency_ms": 15523.155667004175,
+   "cost_usd": 0.0019676
+  },
+  {
+   "qid": "q-045",
+   "family": "demand_region",
+   "correct": true,
+   "est": {
+    "total_cost_delta": 12600,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    12428.1,
+    0.0
+   ],
+   "latency_ms": 6991.447209031321,
+   "cost_usd": 0.0009377999999999999
+  },
+  {
+   "qid": "q-047",
+   "family": "outage",
+   "correct": false,
+   "est": {
+    "total_cost_delta": 75000,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    7102.25,
+    0.0
+   ],
+   "latency_ms": 24266.704500012565,
+   "cost_usd": 0.0028485999999999997
+  },
+  {
+   "qid": "q-049",
+   "family": "freight_cost",
+   "correct": false,
+   "est": {
+    "total_cost_delta": 4800,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    3718.24,
+    0.0
+   ],
+   "latency_ms": 12804.40187494969,
+   "cost_usd": 0.0017146
+  },
+  {
+   "qid": "q-051",
+   "family": "lane_closure",
+   "correct": false,
+   "est": {
+    "total_cost_delta": 12000,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    3540.83,
+    0.0
+   ],
+   "latency_ms": 8367.002207960468,
+   "cost_usd": 0.0010185
+  },
+  {
+   "qid": "q-053",
+   "family": "capacity_cut",
+   "correct": false,
+   "est": {
+    "total_cost_delta": 22000,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    5599.9,
+    0.0
+   ],
+   "latency_ms": 23738.378834037576,
+   "cost_usd": 0.0029063
+  },
+  {
+   "qid": "q-055",
+   "family": "demand_promo",
+   "correct": true,
+   "est": {
+    "total_cost_delta": 5800,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    5686.98,
+    0.0
+   ],
+   "latency_ms": 6122.229208005592,
+   "cost_usd": 0.0007497999999999999
+  },
+  {
+   "qid": "q-057",
+   "family": "demand_promo",
+   "correct": true,
+   "est": {
+    "total_cost_delta": 7500,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    6966.72,
+    0.0
+   ],
+   "latency_ms": 6827.700624999125,
+   "cost_usd": 0.0009228999999999999
+  },
+  {
+   "qid": "q-059",
+   "family": "compound",
+   "correct": false,
+   "est": {
+    "total_cost_delta": 15000,
+    "unmet_units_delta": 0
+   },
+   "truth": [
+    12798.78,
+    0.0
+   ],
+   "latency_ms": 15190.988250018563,
+   "cost_usd": 0.0019284
+  }
+ ]
+}

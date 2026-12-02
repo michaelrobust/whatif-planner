@@ -1,0 +1,1 @@
+{"text": "{\"in_scope\":false,\"patches\":[],\"assumptions\":\"Drafting an email about a late invoice is not a what-if scenario about demand, capacity, lanes, or costs, so it cannot be expressed with the available patch operations.\"}", "latency_ms": 981.2910410109907, "input_tokens": 1592, "output_tokens": 79, "cost_usd": 0.003974}

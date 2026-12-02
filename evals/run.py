@@ -38,11 +38,14 @@ def llm_only(q, net, gw, model):
             "baseline": base.kpis()}
     schema = {"type": "object", "properties": {"total_cost_delta": {"type": "number"}, "unmet_units_delta": {"type": "number"}},
               "required": ["total_cost_delta", "unmet_units_delta"], "additionalProperties": False}
-    text, rec = gw.create(model=model, max_tokens=4000, system="You are a supply-chain planning analyst. Estimate the impact of the scenario on the 8-week plan. "
+    text, rec = gw.create(model=model, max_tokens=16000, system="You are a supply-chain planning analyst. Estimate the impact of the scenario on the 8-week plan. "
                           "The plan is re-optimised (cost-minimising) after the change.\n\n" + master_data(net),
                           messages=[{"role": "user", "content": f"Data:\n{json.dumps(data)}\n\nScenario: {q}\n\nReturn your best estimate of the change in total cost ($) and in unmet demand (units)."}],
                           output_config={"effort": "medium", "format": {"type": "json_schema", "schema": schema}})
-    return json.loads(text), rec
+    try:
+        return json.loads(text), rec
+    except json.JSONDecodeError:  # no answer (e.g. ran out of tokens while reasoning) counts as wrong
+        return {"total_cost_delta": float("nan"), "unmet_units_delta": float("nan")}, rec
 
 
 def main():
