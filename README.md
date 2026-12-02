@@ -62,3 +62,15 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 - Patches cover the common planning levers; new levers (new DC, new SKU, MOQ) need new typed operations.
 - Next: multi-turn follow-ups ("and if we also expedite?"), and exposing the planner as a tool to the
   exception-handling agent.
+
+## Related projects
+
+One principle across all four: the LLM turns unstructured input (emails, questions, sales notes) into
+typed, validated structure; solvers and ML models compute the numbers; deterministic evals decide what ships.
+
+- [supply-exception-agent](https://github.com/michaelrobust/supply-exception-agent) - tool-using agent: supplier emails -> approval-ready PO/TO plans (OR-Tools MILP)
+- [agent-eval-harness](https://github.com/michaelrobust/agent-eval-harness) - versioned prompts, golden sets, failure registry and CI promotion gate
+- [demand-forecast-sop](https://github.com/michaelrobust/demand-forecast-sop) - quantile demand forecasting with LLM-structured sales intelligence
+- [whatif-planner](https://github.com/michaelrobust/whatif-planner) - natural-language what-if scenarios on a production & distribution LP
+
+License: MIT
